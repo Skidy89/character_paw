@@ -1,7 +1,13 @@
 {
   "name": "@skidy89/character_ai",
-  "module": "index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
   "type": "module",
+  "version": "0.0.1",
   "scripts": {
     "typecheck": "bun check && bun check -p scripts",
     "lint": "bun lint",
@@ -9,7 +15,7 @@
     "aot:check": "bun scripts/aot-check.ts",
     "aot:explain": "bun check --aot --explain ./src/index.ts",
     "verify": "bun run typecheck && bun run lint && bun run aot:check",
-    "build": "bun run verify && bun build --library ./src/index.ts --outdir=dist",
+    "build": "bun run verify && bun scripts/build.ts",
     "build:bin": "bun run verify && bun compile ./src/index.ts --outfile=out/character-ai"
   },
   "devDependencies": {
